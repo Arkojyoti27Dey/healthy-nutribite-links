@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthy NutriBite | Connect With Us</title>
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    /* Using a combination of radial and linear gradients to mimic the lighting in the image */
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(200, 255, 150, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(200, 255, 150, 0.2) 0%, transparent 40%),
+        linear-gradient(135deg, #2b542c, #16361a, #0d2210);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Adding background decorative elements (leaves/glows) */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    filter: blur(50px);
+    z-index: 0;
+}
+
+body::before { top: -100px; left: -100px; }
+body::after { bottom: -100px; right: -100px; }
+
+
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    /* Soft off-white background with subtle gradients resembling parchment/leaves */
+    background: linear-gradient(145deg, #fdfbf7 0%, #f4f0e6 100%);
+    border-radius: 28px;
+    padding: 40px 35px;
+    text-align: center;
+    /* Richer shadow for a 3D popping effect */
+    box-shadow: 
+        0 25px 50px rgba(0,0,0,0.4),
+        0 0 0 1px rgba(255,255,255,0.4) inset, /* Subtle inner border for highlight */
+        -10px -10px 30px rgba(255,255,255,0.1);
+    animation: fadeIn .8s ease;
+    z-index: 1;
+    overflow: hidden; /* To contain the faint leaf background patterns */
+}
+
+/* Faint leaf pattern top left */
+.card::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(ellipse at top left, rgba(130, 150, 120, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Faint leaf pattern bottom right */
+.card::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(ellipse at bottom right, rgba(130, 150, 120, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+
+.logo {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 15px auto;
+    border-radius: 50%;
+    /* Dark green background matching the image */
+    background: #3c6e3d; 
+    color: #e0f2cb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    /* Gold-like border */
+    border: 3px solid #d4af37;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2), inset 0 2px 5px rgba(255,255,255,0.2);
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    color: #2e602f; /* Deep green */
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: -0.5px;
+    position: relative;
+    z-index: 2;
+}
+
+.tagline {
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    font-size: 13px;
+    font-weight: 500;
+    position: relative;
+    z-index: 2;
+}
+
+.social-item {
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 2;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    position: relative;
+    text-decoration: none;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    /* Adding a subtle top highlight for depth */
+    box-shadow: 
+        0 6px 12px rgba(0,0,0,0.15),
+        inset 0 1px 1px rgba(255,255,255,0.3);
+    overflow: hidden;
+}
+
+.btn i {
+    font-size: 20px;
+    position: absolute;
+    left: 20px;
+}
+
+.btn span {
+    flex-grow: 1;
+    text-align: center;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 10px 20px rgba(0,0,0,0.2),
+        inset 0 1px 1px rgba(255,255,255,0.4);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.fb {
+    background: linear-gradient(90deg, #16469d, #2964d4);
+}
+
+.insta1 {
+    /* More pronounced sunset gradient */
+    background: linear-gradient(90deg, #c12b7a, #e13a48, #f58434);
+}
+
+.insta2 {
+    background: linear-gradient(90deg, #4b179e, #6e35cc, #3f60d6);
+}
+
+.youtube {
+    background: linear-gradient(90deg, #cc0000, #ff1a1a);
+}
+
+.link-text {
+    margin-top: 8px;
+    color: #777;
+    font-size: 11px;
+    word-break: break-word;
+    font-weight: 500;
+}
+
+.footer {
+    margin-top: 35px;
+    color: #888;
+    font-size: 12px;
+    font-weight: 500;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Mobile Responsiveness Adjustments --- */
+@media (max-width: 480px) {
+    body {
+        padding: 15px; /* Slightly less padding on the very edges of the screen */
+    }
+    
+    .card {
+        /* Crucial: Reduce horizontal padding to give buttons and text more room on narrow screens */
+        padding: 30px 20px; 
+        border-radius: 20px;
+    }
+
+    .logo {
+        /* Scale down the logo slightly so it doesn't dominate a small screen */
+        width: 65px;
+        height: 65px;
+        font-size: 26px;
+        margin-bottom: 12px;
+    }
+
+    h1 {
+        /* Reduce header size slightly to prevent awkward line wrapping on very small phones (like iPhone SE) */
+        font-size: 1.5rem; 
+    }
+
+    .tagline {
+        margin-bottom: 25px;
+    }
+
+    .btn {
+        /* Adjust button padding and font size for better touch proportions on mobile */
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+
+    .btn i {
+        /* Bring the icon slightly closer to the edge on small screens */
+        left: 16px; 
+        font-size: 18px;
+    }
+
+    .link-text {
+        /* Ensure the URL text shrinks slightly so it fits neatly without excessive wrapping */
+        font-size: 10px; 
+    }
+    
+    /* Shrink the decorative leaf shadows so they don't overlap the text on tiny screens */
+    .card::before, .card::after {
+        width: 100px;
+        height: 100px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="logo">
+        <i class="fa-solid fa-seedling"></i> <!-- Replaced emoji with a slightly cleaner icon to match the image style, though emoji works too -->
+    </div>
+
+    <h1>Healthy NutriBite</h1>
+
+    <p class="tagline">
+        Healthy • Tasty • Nutritious Bites<br>
+        Follow us and stay connected with our journey.
+    </p>
+
+    <!-- Facebook -->
+    <div class="social-item">
+        <a class="btn fb"
+           href="https://www.facebook.com/healthynutribite"
+           target="_blank">
+            <i class="fa-brands fa-facebook-f"></i>
+            <span>Facebook</span>
+        </a>
+        <div class="link-text">
+            https://www.facebook.com/healthynutribite
+        </div>
+    </div>
+
+    <!-- Instagram Unofficial -->
+    <div class="social-item">
+        <a class="btn insta1"
+           href="https://www.instagram.com/unofficialhealthynutribites"
+           target="_blank">
+            <i class="fa-brands fa-instagram"></i>
+            <span>Instagram (Unofficial)</span>
+        </a>
+        <div class="link-text">
+            https://www.instagram.com/unofficial.healthynutribite
+        </div>
+    </div>
+
+    <!-- Instagram Official -->
+    <div class="social-item">
+        <a class="btn insta2"
+           href="https://www.instagram.com/healthynutribitesofficial"
+           target="_blank">
+            <i class="fa-brands fa-instagram"></i>
+            <span>Instagram (Official)</span>
+        </a>
+        <div class="link-text">
+            https://www.instagram.com/healthy.nutribite.official
+        </div>
+    </div>
+
+    <!-- YouTube -->
+    <div class="social-item">
+        <a class="btn youtube"
+           href="https://youtube.com/@healthynutribite"
+           target="_blank">
+            <i class="fa-brands fa-youtube"></i>
+            <span>YouTube</span>
+        </a>
+        <div class="link-text">
+            https://youtube.com/@healthynutribite
+        </div>
+    </div>
+
+    <div class="footer">
+        Made with ❤️ for Healthy NutriBite
+    </div>
+
+</div>
+
+<script>
+// Interaction script kept exactly as requested
+document.querySelectorAll('.btn').forEach(button=>{
+    button.addEventListener('click',function(){
+        this.style.transform='scale(.97)';
+        setTimeout(()=>{
+            this.style.transform='';
+        },150);
+    });
+});
+</script>
+
+</body>
+</html>
